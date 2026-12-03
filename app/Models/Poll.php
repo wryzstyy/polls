@@ -1,0 +1,43 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+class Poll extends Model
+{
+    use SoftDeletes;
+
+    public const STATUS_DRAFT = 'draft';
+    public const STATUS_PUBLISHED = 'published';
+    public const STATUS_CLOSED = 'closed';
+
+    protected $fillable = ['category_id', 'title', 'description', 'starts_at', 'ends_at'];
+    // status намеренно не в $fillable: меняется только через сервис
+
+    protected function casts(): array
+    {
+        return ['starts_at' => 'datetime', 'ends_at' => 'datetime'];
+    }
+
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
+    }
+
+    public function questions()
+    {
+        return $this->hasMany(PollQuestion::class)->orderBy('position');
+    }
+
+    public function shortLinks()
+    {
+        return $this->hasMany(ShortLink::class);
+    }
+
+    public function responses()
+    {
+        return $this->hasMany(PollResponse::class);
+    }
+}
