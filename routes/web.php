@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AuthController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\CategoryController;
 
 Route::redirect('/', '/admin');
 
@@ -16,7 +17,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         // Просмотр: доступен администратору и аналитику
         Route::view('/', 'admin.dashboard')->name('dashboard');
-
+        Route::resource('categories', CategoryController::class)->except('show');
         // Любые изменяющие действия: только администратор (иначе 403)
         Route::middleware('can:manage')->group(function () {
             // сюда добавим создание, редактирование и удаление

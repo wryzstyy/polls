@@ -10,6 +10,7 @@
 <div class="topbar">
     <nav>
         <a href="{{ route('admin.dashboard') }}">Главная</a>
+        <a href="{{ route('admin.categories.index') }}">Категории</a>
     </nav>
     <form method="POST" action="{{ route('admin.logout') }}">
         @csrf
@@ -18,8 +19,8 @@
     </form>
 </div>
 <div class="container">
-    @if (session('success'))
-        <div class="alert-success">{{ session('success') }}</div>
+    @if (session('error'))
+        <div class="alert-error">{{ session('error') }}</div>
     @endif
     @yield('content')
 </div>
