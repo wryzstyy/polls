@@ -45,3 +45,5 @@ button, .btn {
 .actions { flex-wrap: wrap; }
 .actions form { margin: 0; }
 td.col-actions { min-width: 230px; }
+.url { font-family: ui-monospace, Consolas, monospace; word-break: break-all; }
+.muted { color: #718096; }

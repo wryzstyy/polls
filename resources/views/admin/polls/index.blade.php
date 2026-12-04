@@ -64,7 +64,8 @@
                     <td>{{ App\Support\Tz::show($poll->starts_at) }} — {{ App\Support\Tz::show($poll->ends_at) }}</td>
                     <td>{{ $poll->responses_count }}</td>
                     <td>{{ App\Support\Tz::show($poll->created_at) }}</td>
-                    <td>
+                    <td class="col-actions">
+    <p style="margin:0 0 6px"><a class="btn btn-secondary" href="{{ route('admin.polls.links.index', $poll) }}">Ссылки</a></p>
     @can('update', $poll)
         <div class="actions">
             <a class="btn btn-secondary" href="{{ route('admin.polls.edit', $poll) }}">Изменить</a>
