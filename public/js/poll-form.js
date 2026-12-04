@@ -2,13 +2,15 @@
     const list = document.getElementById('questions');
     if (!list) return;
 
-    const questionTpl = document.getElementById('tpl-question').innerHTML;
-    const optionTpl = document.getElementById('tpl-option').innerHTML;
+    const questionTplEl = document.getElementById('tpl-question');
+    const optionTplEl = document.getElementById('tpl-option');
+    const questionTpl = questionTplEl ? questionTplEl.innerHTML : '';
+    const optionTpl = optionTplEl ? optionTplEl.innerHTML : '';
     const MIN_OPTIONS = 2;
     const MAX_OPTIONS = 6;
     let nextQuestion = Number(list.dataset.next);
 
-    // Показываем только блоки, нужные для выбранного типа; скрытые поля отключаем, чтобы они не отправлялись
+    // Показываем только блоки нужного типа; скрытые поля отключаем, чтобы они не отправлялись
     function applyType(question) {
         const type = question.querySelector('.js-type').value;
         const rules = [
@@ -26,12 +28,19 @@
     function refreshOptions(question) {
         const rows = question.querySelectorAll('.option-row');
         question.querySelectorAll('.js-remove-option').forEach((b) => { b.disabled = rows.length <= MIN_OPTIONS; });
-        question.querySelector('.js-add-option').disabled = rows.length >= MAX_OPTIONS;
+        const add = question.querySelector('.js-add-option');
+        if (add) add.disabled = rows.length >= MAX_OPTIONS;
     }
 
     function refreshQuestions() {
         const items = list.querySelectorAll('.question');
-        items.forEach((q, n) => { q.querySelector('.q-number').textContent = n + 1; });
+        items.forEach((q, n) => {
+            q.querySelector('.q-number').textContent = n + 1;
+            const up = q.querySelector('.js-move-up');
+            const down = q.querySelector('.js-move-down');
+            if (up) up.disabled = n === 0;
+            if (down) down.disabled = n === items.length - 1;
+        });
         list.querySelectorAll('.js-remove-question').forEach((b) => { b.disabled = items.length <= 1; });
     }
 
@@ -40,11 +49,14 @@
         refreshOptions(question);
     }
 
-    document.getElementById('add-question').addEventListener('click', () => {
-        list.insertAdjacentHTML('beforeend', questionTpl.replaceAll('__Q__', nextQuestion++));
-        setup(list.lastElementChild);
-        refreshQuestions();
-    });
+    const addQuestion = document.getElementById('add-question');
+    if (addQuestion) {
+        addQuestion.addEventListener('click', () => {
+            list.insertAdjacentHTML('beforeend', questionTpl.replaceAll('__Q__', nextQuestion++));
+            setup(list.lastElementChild);
+            refreshQuestions();
+        });
+    }
 
     list.addEventListener('click', (event) => {
         const question = event.target.closest('.question');
@@ -52,6 +64,14 @@
 
         if (event.target.closest('.js-remove-question')) {
             question.remove();
+            refreshQuestions();
+        } else if (event.target.closest('.js-move-up')) {
+            const prev = question.previousElementSibling;
+            if (prev) list.insertBefore(question, prev);
+            refreshQuestions();
+        } else if (event.target.closest('.js-move-down')) {
+            const next = question.nextElementSibling;
+            if (next) list.insertBefore(next, question);
             refreshQuestions();
         } else if (event.target.closest('.js-add-option')) {
             const index = Number(question.dataset.nextOption);

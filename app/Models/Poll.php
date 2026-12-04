@@ -13,6 +13,9 @@ class Poll extends Model
     public const STATUS_DRAFT = 'draft';
     public const STATUS_PUBLISHED = 'published';
     public const STATUS_CLOSED = 'closed';
+    public const MODE_FULL = 'full';
+    public const MODE_STRUCTURE_LOCKED = 'structure_locked';
+    public const MODE_TEXTS_ONLY = 'texts_only';
 
     protected $fillable = ['category_id', 'title', 'description', 'starts_at', 'ends_at'];
     // status намеренно не в $fillable: меняется только через сервис
@@ -50,4 +53,14 @@ class Poll extends Model
         default                => 'Черновик',
     };
     }
+
+    public function editMode(): string
+{
+    if ($this->status === self::STATUS_DRAFT) {
+        return self::MODE_FULL;
+    }
+
+    // исключённые прохождения тоже считаются: ответы на вопросы уже существуют
+    return $this->responses()->exists() ? self::MODE_TEXTS_ONLY : self::MODE_STRUCTURE_LOCKED;
+}
 }

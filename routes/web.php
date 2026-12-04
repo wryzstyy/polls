@@ -15,7 +15,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     Route::middleware('auth')->group(function () {
         Route::post('logout', [AuthController::class, 'logout'])->name('logout');
-        Route::resource('polls', PollController::class)->only(['index', 'create', 'store']);
+        Route::get('polls/trashed', [PollController::class, 'trashed'])->name('polls.trashed');
+        Route::post('polls/{poll}/copy', [PollController::class, 'copy'])->name('polls.copy');
+        Route::post('polls/{poll}/status', [PollController::class, 'changeStatus'])->name('polls.status');
+        Route::resource('polls', PollController::class)->except('show');
         // Просмотр: доступен администратору и аналитику
         Route::view('/', 'admin.dashboard')->name('dashboard');
         Route::resource('categories', CategoryController::class)->except('show');

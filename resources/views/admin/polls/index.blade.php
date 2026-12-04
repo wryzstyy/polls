@@ -7,7 +7,8 @@
         <h2>Опросы</h2>
 
         @can('create', App\Models\Poll::class)
-            <p><a class="btn" href="{{ route('admin.polls.create') }}">Создать опрос</a></p>
+            <p><a class="btn" href="{{ route('admin.polls.create') }}">Создать опрос</a>
+            <a class="btn btn-secondary" href="{{ route('admin.polls.trashed') }}">Удалённые опросы</a></p>
         @endcan
 
         <form method="GET" action="{{ route('admin.polls.index') }}" class="filters">
@@ -51,6 +52,7 @@
             <tr>
                 <th>Заголовок</th><th>Категория</th><th>Статус</th>
                 <th>Период ({{ App\Support\Tz::name() }})</th><th>Ответов</th><th>Создан</th>
+                
             </tr>
             </thead>
             <tbody>
@@ -62,9 +64,40 @@
                     <td>{{ App\Support\Tz::show($poll->starts_at) }} — {{ App\Support\Tz::show($poll->ends_at) }}</td>
                     <td>{{ $poll->responses_count }}</td>
                     <td>{{ App\Support\Tz::show($poll->created_at) }}</td>
+                    <td>
+    @can('update', $poll)
+        <div class="actions">
+            <a class="btn btn-secondary" href="{{ route('admin.polls.edit', $poll) }}">Изменить</a>
+
+            <form method="POST" action="{{ route('admin.polls.copy', $poll) }}">
+                @csrf
+                <button class="btn-secondary" type="submit">Копировать</button>
+            </form>
+
+            <form method="POST" action="{{ route('admin.polls.status', $poll) }}">
+                @csrf
+                @if ($poll->status === 'published')
+                    <input type="hidden" name="status" value="closed">
+                    <button type="submit">Закрыть</button>
+                @else
+                    <input type="hidden" name="status" value="published">
+                    <button type="submit">{{ $poll->status === 'closed' ? 'Опубликовать снова' : 'Опубликовать' }}</button>
+                @endif
+            </form>
+
+            <form method="POST" action="{{ route('admin.polls.destroy', $poll) }}"
+                  onsubmit="return confirm('Удалить опрос?')">
+                @csrf
+                @method('DELETE')
+                <button class="btn-danger" type="submit">Удалить</button>
+            </form>
+        </div>
+    @endcan
+</td>
                 </tr>
             @empty
-                <tr><td colspan="6">Опросов не найдено.</td></tr>
+                <tr><td colspan="7">Опросов не найдено.</td>
+            </tr>
             @endforelse
             </tbody>
         </table>
