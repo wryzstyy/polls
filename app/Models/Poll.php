@@ -4,10 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Models\Concerns\Auditable;
 
 class Poll extends Model
 {
-    use SoftDeletes;
+    use SoftDeletes, Auditable;
 
     public const STATUS_DRAFT = 'draft';
     public const STATUS_PUBLISHED = 'published';
@@ -39,5 +40,14 @@ class Poll extends Model
     public function responses()
     {
         return $this->hasMany(PollResponse::class);
+    }
+
+    public function statusLabel(): string
+    {
+    return match ($this->status) {
+        self::STATUS_PUBLISHED => 'Опубликован',
+        self::STATUS_CLOSED    => 'Закрыт',
+        default                => 'Черновик',
+    };
     }
 }

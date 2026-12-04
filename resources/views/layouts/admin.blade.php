@@ -11,6 +11,7 @@
     <nav>
         <a href="{{ route('admin.dashboard') }}">Главная</a>
         <a href="{{ route('admin.categories.index') }}">Категории</a>
+        <a href="{{ route('admin.polls.index') }}">Опросы</a>
     </nav>
     <form method="POST" action="{{ route('admin.logout') }}">
         @csrf

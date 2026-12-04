@@ -18,3 +18,18 @@ th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e2e2e2; 
 .actions form { margin: 0; }
 .btn-danger { background: #c53030; }
 .btn-secondary { background: #718096; }
+[hidden] { display: none !important; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; align-items: end; }
+.filters input, .filters select, select, input[type=datetime-local], input[type=number], textarea {
+    padding: 8px 10px; border: 1px solid #bbb; border-radius: 4px; font: inherit; }
+textarea { width: 100%; min-height: 90px; }
+.pagination { display: flex; gap: 4px; list-style: none; padding: 0; margin: 16px 0 0; }
+.pagination li > a, .pagination li > span { display: block; padding: 6px 10px; border: 1px solid #ccc; border-radius: 4px; text-decoration: none; color: #2b6cb0; background: #fff; }
+.pagination li.active > span { background: #2b6cb0; color: #fff; }
+.pagination li.disabled > span { color: #999; }
+.question { border: 1px solid #cbd5e0; border-radius: 6px; padding: 14px; margin: 14px 0; background: #fafbfc; }
+.question-head { display: flex; justify-content: space-between; align-items: center; }
+.option-row { display: flex; gap: 8px; align-items: center; margin: 6px 0; flex-wrap: wrap; }
+.option-row input[type=text] { flex: 1; min-width: 200px; }
+.inline { display: flex; gap: 16px; flex-wrap: wrap; }
+.badge { padding: 2px 8px; border-radius: 10px; background: #e2e8f0; font-size: 13px; }

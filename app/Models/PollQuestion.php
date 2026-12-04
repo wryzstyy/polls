@@ -3,9 +3,11 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Concerns\Auditable;
 
 class PollQuestion extends Model
 {
+    use Auditable;
     public const TYPES = ['single', 'multiple', 'scale', 'text'];
 
     protected $fillable = [
